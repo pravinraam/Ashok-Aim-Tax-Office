@@ -1,4 +1,7 @@
 - [x] Build the responsive AIM Tax Office landing page, navigation, business sections, and contact actions.
 - [x] Add validated public enquiry storage with visitor-only submission access.
 - [x] Verify the current build, six targeted tests, page rendering, mobile navigation, and green palette.
+- [x] Improve local SEO with a self-referencing canonical URL and accounting-service business details.
+- [x] Verify the mobile layout at 320px and 390px with no horizontal clipping.
+- [ ] Add a sitemap for public search discovery — waiting for the site to have a published public URL.
 - [ ] Verify a live enquiry is saved and configure email notifications — credits ran out before form submission could be confirmed, and a verified sending address is not configured.
