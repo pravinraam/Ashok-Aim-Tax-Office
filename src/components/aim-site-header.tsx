@@ -23,7 +23,9 @@ export function AimSiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <span className="font-display text-[28px] text-primary">AIM</span>
-          <span className="mt-1 text-[9px] font-bold tracking-[0.12em] text-foreground">TAX OFFICE</span>
+          <span className="mt-1 text-[9px] font-bold tracking-[0.12em] text-foreground">
+            TAX OFFICE
+          </span>
         </a>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">

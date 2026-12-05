@@ -23,7 +23,10 @@ export const submitWebsiteEnquiry = createServerFn({ method: "POST" })
       global: {
         fetch: (input, init) => {
           const headers = new Headers(init?.headers);
-          if (publishableKey.startsWith("sb_") && headers.get("Authorization") === `Bearer ${publishableKey}`) {
+          if (
+            publishableKey.startsWith("sb_") &&
+            headers.get("Authorization") === `Bearer ${publishableKey}`
+          ) {
             headers.delete("Authorization");
           }
           headers.set("apikey", publishableKey);
@@ -36,7 +39,9 @@ export const submitWebsiteEnquiry = createServerFn({ method: "POST" })
 
     if (error) {
       console.error("AIM Tax Office enquiry could not be saved.", error.code);
-      throw new Error("We couldn't save your enquiry. Please call 97879 43444 or email AIM Tax Office.");
+      throw new Error(
+        "We couldn't save your enquiry. Please call 97879 43444 or email AIM Tax Office.",
+      );
     }
 
     return { success: true };

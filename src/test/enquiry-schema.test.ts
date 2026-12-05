@@ -26,7 +26,9 @@ describe("AIM Tax Office enquiry validation", () => {
       "Projected & Estimated Financial Statements",
       "Bookkeeping",
     ]);
-    expect(enquirySchema.safeParse({ ...validEnquiry, service_required: "Payroll" }).success).toBe(false);
+    expect(enquirySchema.safeParse({ ...validEnquiry, service_required: "Payroll" }).success).toBe(
+      false,
+    );
   });
 
   it("rejects malformed email addresses", () => {

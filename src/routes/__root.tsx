@@ -84,12 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "AIM Tax Office | Tax & Accounting" },
       {
         name: "description",
-        content: "Tax, GST, and accounting support for individuals and businesses in Tiruchengode, Tamil Nadu.",
+        content:
+          "Tax, GST, and accounting support for individuals and businesses in Tiruchengode, Tamil Nadu.",
       },
       { property: "og:title", content: "AIM Tax Office | Tax & Accounting" },
       {
         property: "og:description",
-        content: "Tax, GST, and accounting support for individuals and businesses in Tiruchengode, Tamil Nadu.",
+        content:
+          "Tax, GST, and accounting support for individuals and businesses in Tiruchengode, Tamil Nadu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

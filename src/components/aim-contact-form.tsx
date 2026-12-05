@@ -42,7 +42,9 @@ export function AimContactForm({
 
     if (!parsed.success) {
       setStatus("error");
-      setStatusMessage(parsed.error.issues[0]?.message ?? "Please check your details and try again.");
+      setStatusMessage(
+        parsed.error.issues[0]?.message ?? "Please check your details and try again.",
+      );
       return;
     }
 
@@ -54,10 +56,14 @@ export function AimContactForm({
       setValues(initialValues);
       onServiceChange("");
       setStatus("success");
-      setStatusMessage("Thank you. Your enquiry has been received. For immediate help, call 97879 43444.");
+      setStatusMessage(
+        "Thank you. Your enquiry has been received. For immediate help, call 97879 43444.",
+      );
     } catch {
       setStatus("error");
-      setStatusMessage("We couldn't save your enquiry. Please call 97879 43444 or email AIM Tax Office.");
+      setStatusMessage(
+        "We couldn't save your enquiry. Please call 97879 43444 or email AIM Tax Office.",
+      );
     }
   };
 
@@ -74,8 +80,10 @@ export function AimContactForm({
             maxLength={100}
             placeholder="Your name"
             value={values.full_name}
-            onChange={(event) => setValues((current) => ({ ...current, full_name: event.currentTarget.value }))}
-            required
+            onChange={(event) =>
+              setValues((current) => ({ ...current, full_name: event.currentTarget.value }))
+            }
+            required disabled={true}
           />
         </div>
         <div className="space-y-2">
@@ -89,8 +97,11 @@ export function AimContactForm({
             maxLength={20}
             placeholder="Your contact number"
             value={values.phone}
-            onChange={(event) => setValues((current) => ({ ...current, phone: event.currentTarget.value }))}
-            required
+            onChange={(event) =>
+              setValues((current) => ({ ...current, phone: event.currentTarget.value }))
+            }
+            // required 
+            disabled={true}
           />
         </div>
         <div className="space-y-2">
@@ -104,8 +115,12 @@ export function AimContactForm({
             maxLength={254}
             placeholder="you@example.com"
             value={values.email}
-            onChange={(event) => setValues((current) => ({ ...current, email: event.currentTarget.value }))}
-            required
+            onChange={(event) =>
+              setValues((current) => ({ ...current, email: event.currentTarget.value }))
+            }
+            // required
+            disabled={true}
+
           />
         </div>
         <div className="space-y-2">
@@ -137,13 +152,22 @@ export function AimContactForm({
           maxLength={1500}
           placeholder="Tell us how we can help."
           value={values.message}
-          onChange={(event) => setValues((current) => ({ ...current, message: event.currentTarget.value }))}
-          required
+          onChange={(event) =>
+            setValues((current) => ({ ...current, message: event.currentTarget.value }))
+          }
+          // required
+          disabled={true}
         />
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={status === "pending"} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={status === "pending"}
+          className="w-full sm:w-auto"
+          disabled={true}
+        >
           {status === "pending" ? (
             <>
               <LoaderCircle aria-hidden="true" className="animate-spin" />
@@ -165,7 +189,11 @@ export function AimContactForm({
         aria-live="polite"
         role={status === "error" ? "alert" : "status"}
         className={`min-h-6 text-sm font-medium ${
-          status === "error" ? "text-primary" : status === "success" ? "text-primary" : "text-muted-foreground"
+          status === "error"
+            ? "text-primary"
+            : status === "success"
+              ? "text-primary"
+              : "text-muted-foreground"
         }`}
       >
         {statusMessage}
