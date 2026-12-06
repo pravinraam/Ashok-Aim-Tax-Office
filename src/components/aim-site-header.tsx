@@ -7,7 +7,7 @@ const navigation = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
   { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Testimonials", href: "#testimonials" },
 ];
 
 export function AimSiteHeader() {

@@ -26,7 +26,7 @@ import { AimContactForm } from "@/components/aim-contact-form";
 import { AimSiteFooter } from "@/components/aim-site-footer";
 import { AimSiteHeader } from "@/components/aim-site-header";
 import { Button } from "@/components/ui/button";
-import aboutImage from "@/assets/logo.jpeg";
+import aboutImage from "@/assets/logo.png";
 import heroCutout from "@/assets/aim-hero-cutout.png";
 
 export const Route = createFileRoute("/")({
@@ -305,7 +305,13 @@ function Index() {
               </p>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <Button asChild size="lg" className="w-full sm:w-auto">
-                  <a href="#services">
+                  <a
+                    href="#services"
+                    // onClick={(event) => {
+                    //   event.preventDefault();
+                    //   document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+                    // }}
+                  >
                     Explore Our Services
                     <ArrowRight aria-hidden="true" />
                   </a>
@@ -365,16 +371,16 @@ function Index() {
           </div>
         </section>
 
-        <section id="about" className="bg-secondary px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
+        <section id="about" className="bg-secondary px-5  sm:px-8 sm:py-24 lg:py-28">
           <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
-            <div className="overflow-hidden rounded-lg border border-border bg-background soft-shadow">
+            <div className="overflow-hidden rounded-lg bg-transparent">
               <img
                 src={aboutImage}
-                alt="A consultant discussing business paperwork with a client at an office desk"
-                width={1536}
-                height={1024}
+                alt="AIM Tax Office logo"
+                width={300}
+                height={300}
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-center"
+                className="block w-full h-auto object-contain bg-transparent"
               />
             </div>
             <div>

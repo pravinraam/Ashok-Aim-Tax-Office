@@ -22,6 +22,7 @@ const initialValues = {
   message: "",
 };
 
+type FormValues = typeof initialValues;
 type SubmissionStatus = "idle" | "pending" | "success" | "error";
 
 export function AimContactForm({
@@ -31,13 +32,35 @@ export function AimContactForm({
   serviceRequired: string;
   onServiceChange: (value: string) => void;
 }) {
-  const [values, setValues] = useState(initialValues);
+  const [values, setValues] = useState<FormValues>(initialValues);
   const [status, setStatus] = useState<SubmissionStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
   const submitEnquiry = useServerFn(submitWebsiteEnquiry);
 
+  const isPending = status === "pending";
+
+  // Clears any old success/error message as soon as the user edits the form.
+  const resetStatus = () => {
+    if (status === "success" || status === "error") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
+  };
+
+  const updateField = (field: keyof FormValues, value: string) => {
+    setValues((current) => ({ ...current, [field]: value }));
+    resetStatus();
+  };
+
+  const handleServiceChange = (value: string) => {
+    onServiceChange(value);
+    resetStatus();
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isPending) return;
+
     const parsed = enquirySchema.safeParse({ ...values, service_required: serviceRequired });
 
     if (!parsed.success) {
@@ -62,7 +85,7 @@ export function AimContactForm({
     } catch {
       setStatus("error");
       setStatusMessage(
-        "We couldn't save your enquiry. Please call 97879 43444 or email AIM Tax Office.",
+        "We couldn't save your enquiry. Please try again, or call 97879 43444 and we'll help you directly.",
       );
     }
   };
@@ -80,10 +103,9 @@ export function AimContactForm({
             maxLength={100}
             placeholder="Your name"
             value={values.full_name}
-            onChange={(event) =>
-              setValues((current) => ({ ...current, full_name: event.currentTarget.value }))
-            }
-            required disabled={true}
+            onChange={(event) => updateField("full_name", event.currentTarget.value)}
+            aria-required="true"
+            disabled={isPending}
           />
         </div>
         <div className="space-y-2">
@@ -97,11 +119,8 @@ export function AimContactForm({
             maxLength={20}
             placeholder="Your contact number"
             value={values.phone}
-            onChange={(event) =>
-              setValues((current) => ({ ...current, phone: event.currentTarget.value }))
-            }
-            // required 
-            disabled={true}
+            onChange={(event) => updateField("phone", event.currentTarget.value)}
+            disabled={isPending}
           />
         </div>
         <div className="space-y-2">
@@ -115,19 +134,15 @@ export function AimContactForm({
             maxLength={254}
             placeholder="you@example.com"
             value={values.email}
-            onChange={(event) =>
-              setValues((current) => ({ ...current, email: event.currentTarget.value }))
-            }
-            // required
-            disabled={true}
-
+            onChange={(event) => updateField("email", event.currentTarget.value)}
+            disabled={isPending}
           />
         </div>
         <div className="space-y-2">
           <label id="service-required-label" className="text-sm font-semibold text-foreground">
             Service required
           </label>
-          <Select value={serviceRequired} onValueChange={onServiceChange}>
+          <Select value={serviceRequired} onValueChange={handleServiceChange} disabled={isPending}>
             <SelectTrigger aria-labelledby="service-required-label" aria-required="true">
               <SelectValue placeholder="Choose a service" />
             </SelectTrigger>
@@ -152,23 +167,14 @@ export function AimContactForm({
           maxLength={1500}
           placeholder="Tell us how we can help."
           value={values.message}
-          onChange={(event) =>
-            setValues((current) => ({ ...current, message: event.currentTarget.value }))
-          }
-          // required
-          disabled={true}
+          onChange={(event) => updateField("message", event.currentTarget.value)}
+          disabled={isPending}
         />
       </div>
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={status === "pending"}
-          className="w-full sm:w-auto"
-          disabled={true}
-        >
-          {status === "pending" ? (
+        <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
+          {isPending ? (
             <>
               <LoaderCircle aria-hidden="true" className="animate-spin" />
               Sending enquiry
@@ -186,11 +192,10 @@ export function AimContactForm({
       </div>
 
       <p
-        aria-live="polite"
         role={status === "error" ? "alert" : "status"}
         className={`min-h-6 text-sm font-medium ${
           status === "error"
-            ? "text-primary"
+            ? "text-destructive"
             : status === "success"
               ? "text-primary"
               : "text-muted-foreground"
