@@ -86,8 +86,7 @@ export const Route = createFileRoute("/")({
 const services = [
   {
     title: "Income Tax Filing",
-    description:
-      "Preparation and filing assistance for individual and business income tax returns.",
+    description: "Preparation and filing assistance for individual and business income tax returns.",
     icon: Calculator,
   },
   {
@@ -104,6 +103,26 @@ const services = [
     title: "GST Refund",
     description: "Assistance with the documents and process for GST refund claims.",
     icon: RefreshCcw,
+  },
+  {
+    title: "Project Reports",
+    description: "Clear project report preparation for business plans and applications.",
+    icon: ClipboardList,
+  },
+  {
+    title: "Firm Registration",
+    description: "Support with paperwork for setting up the right business entity.",
+    icon: Building2,
+  },
+  {
+    title: "Projected & Estimated Financial Statements",
+    description: "Forward-looking financial statements for planning and assessments.",
+    icon: Receipt,
+  },
+  {
+    title: "Bookkeeping",
+    description: "Organized recording of business income, expenses, and accounts.",
+    icon: BookOpen,
   },
 ];
 
@@ -262,6 +281,7 @@ function Hero3D() {
 
 function Index() {
   const [selectedService, setSelectedService] = useState("");
+  const [showAllServices, setShowAllServices] = useState(false);
 
   const enquireAbout = (service: string) => {
     setSelectedService(service);
@@ -338,40 +358,74 @@ function Index() {
               title="Our Professional Services"
               description="Complete tax, GST, and accounting solutions to support your financial and business needs."
             />
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <article
-                    key={service.title}
-                    className="group flex min-h-[245px] flex-col rounded-md border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:soft-shadow"
-                  >
-                    <div className="flex size-11 items-center justify-center rounded-md bg-secondary text-primary transition-colors group-hover:bg-accent">
-                      <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
-                    </div>
-                    <h3 className="mt-5 text-lg font-semibold leading-6 text-primary">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {service.description}
-                    </p>
-                    <Button
-                      type="button"
-                      variant="link"
-                      className="mt-auto h-auto justify-start px-0 pt-5 text-primary"
-                      onClick={() => enquireAbout(service.title)}
-                    >
-                      Enquire Now
-                      <ArrowRight aria-hidden="true" />
-                    </Button>
-                  </article>
-                );
-              })}
-            </div>
+            
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+
+            return (
+              <article
+                key={service.title}
+                className={`${
+                  index >= 4 && !showAllServices
+                    ? "hidden sm:flex"
+                    : "flex"
+                } group min-h-[245px] flex-col rounded-md border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:soft-shadow`}
+              >
+                <div className="flex size-11 items-center justify-center rounded-md bg-secondary text-primary transition-colors group-hover:bg-accent">
+                  <Icon
+                    aria-hidden="true"
+                    className="size-5"
+                    strokeWidth={1.8}
+                  />
+                </div>
+
+                <h3 className="mt-5 text-lg font-semibold leading-6 text-primary">
+                  {service.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {service.description}
+                </p>
+
+                <Button
+                  type="button"
+                  variant="link"
+                  className="mt-auto h-auto justify-start px-0 pt-5 text-primary"
+                  onClick={() => enquireAbout(service.title)}
+                >
+                  Enquire Now
+                  <ArrowRight aria-hidden="true" />
+                </Button>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Read More / Read Less - Mobile Only */}
+        {services.length > 4 && (
+          <div className="mt-6 flex justify-center sm:hidden">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShowAllServices((prev) => !prev)}
+            >
+              {showAllServices ? "Read Less" : "Read More"}
+              <ArrowRight
+                aria-hidden="true"
+                className={`transition-transform ${
+                  showAllServices ? "rotate-[-90deg]" : "rotate-90"
+                }`}
+              />
+            </Button>
+          </div>
+        )}
+
           </div>
         </section>
 
-        <section id="about" className="bg-secondary px-5  sm:px-8 sm:py-24 lg:py-28">
+        <section id="about" className="bg-secondary px-5 py-5 sm:px-8 sm:py-24 lg:py-28">
           <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
             <div className="overflow-hidden rounded-lg bg-transparent">
               <img
